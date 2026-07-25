@@ -1,8 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-immersive-translate-page-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (() => {
+        const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        const applyTheme = ({ matches }) => {
+          const theme = matches ? "dark" : "light";
+
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.setAttribute("data-immersive-translate-page-theme", theme);
+        };
+
+        applyTheme(colorScheme);
+        colorScheme.addEventListener("change", applyTheme);
+      })();
+    </script>
     <title>Neuro Gallery</title>
   </head>
   <body>
